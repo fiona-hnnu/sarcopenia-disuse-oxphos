@@ -1,0 +1,204 @@
+{
+  "workflow": "bulk-b3",
+  "version": "0.4.0",
+  "entrypoint": "workflows/bulk/b3.nf",
+  "inputs": [
+    {
+      "name": "b1_bundle",
+      "artifact_type": "bulk_unified_expression",
+      "data_layer": "bulk_unified_expression",
+      "formats": [
+        "directory"
+      ],
+      "unit": "dataset",
+      "required_fields": [],
+      "identity_keys": []
+    },
+    {
+      "name": "signature",
+      "artifact_type": "gene_signature",
+      "data_layer": "gene_signature",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "gene",
+      "required_fields": [
+        "version",
+        "direction",
+        "entrez",
+        "rank",
+        "z_meta"
+      ],
+      "identity_keys": [
+        "version",
+        "direction",
+        "entrez"
+      ]
+    },
+    {
+      "name": "gene_sets",
+      "artifact_type": "gene_set_table",
+      "data_layer": "metadata",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "set_name",
+        "entrez"
+      ],
+      "identity_keys": [
+        "set_name",
+        "entrez"
+      ]
+    },
+    {
+      "name": "cohorts",
+      "artifact_type": "bulk_cohorts_table",
+      "data_layer": "metadata",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "cohort_id",
+        "subset",
+        "case_level",
+        "control_level",
+        "covariates",
+        "in_pool",
+        "n_case",
+        "n_control",
+        "one_sample_per_subject",
+        "subject_aggregation"
+      ],
+      "identity_keys": [
+        "cohort_id"
+      ]
+    },
+    {
+      "name": "exclusion",
+      "artifact_type": "gene_list",
+      "data_layer": "metadata",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "entrez"
+      ],
+      "identity_keys": [
+        "entrez"
+      ]
+    },
+    {
+      "name": "resample_index",
+      "artifact_type": "resample_index",
+      "data_layer": "metadata",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "cohort_id",
+        "round",
+        "sample_id",
+        "times"
+      ],
+      "identity_keys": [
+        "cohort_id",
+        "round",
+        "sample_id"
+      ]
+    },
+    {
+      "name": "random_sets",
+      "artifact_type": "random_gene_sets",
+      "data_layer": "metadata",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "set_index",
+        "direction",
+        "rank",
+        "entrez"
+      ],
+      "identity_keys": [
+        "set_index",
+        "direction",
+        "rank"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "cohort_results",
+      "artifact_type": "explained_fraction_cohorts",
+      "data_layer": "statistical_results",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "cohort",
+      "required_fields": [
+        "cohort_id",
+        "p",
+        "kappa_rel"
+      ],
+      "identity_keys": [
+        "cohort_id"
+      ]
+    },
+    {
+      "name": "pooled_results",
+      "artifact_type": "explained_fraction_pooled",
+      "data_layer": "statistical_results",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "p_pooled",
+        "kappa_rel_pooled"
+      ],
+      "identity_keys": [
+        "k"
+      ]
+    },
+    {
+      "name": "b3_status",
+      "artifact_type": "module_status",
+      "data_layer": "metadata",
+      "formats": [
+        "json"
+      ],
+      "unit": "run",
+      "required_fields": [
+        "result",
+        "reason"
+      ],
+      "identity_keys": []
+    },
+    {
+      "name": "software_versions",
+      "artifact_type": "software_versions",
+      "data_layer": "metadata",
+      "formats": [
+        "yaml"
+      ],
+      "unit": "software",
+      "required_fields": [
+        "R",
+        "Nextflow",
+        "edgeR",
+        "singscore",
+        "metafor"
+      ],
+      "identity_keys": [
+        "process",
+        "software"
+      ]
+    }
+  ]
+}

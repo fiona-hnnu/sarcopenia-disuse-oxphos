@@ -1,0 +1,129 @@
+{
+  "workflow": "bulk-b2",
+  "version": "0.4.0",
+  "entrypoint": "workflows/bulk/b2.nf",
+  "inputs": [
+    {
+      "name": "b1_bundle",
+      "artifact_type": "bulk_unified_expression",
+      "data_layer": "bulk_unified_expression",
+      "formats": [
+        "directory"
+      ],
+      "unit": "dataset",
+      "required_fields": [],
+      "identity_keys": []
+    },
+    {
+      "name": "contrasts",
+      "artifact_type": "bulk_contrasts_table",
+      "data_layer": "metadata",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "dataset_id",
+        "subset",
+        "level_ref",
+        "level_test",
+        "by",
+        "arm_filter",
+        "n_units",
+        "pairing",
+        "tissue"
+      ],
+      "identity_keys": [
+        "dataset_id"
+      ]
+    },
+    {
+      "name": "exclusion",
+      "artifact_type": "gene_list",
+      "data_layer": "metadata",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "entrez"
+      ],
+      "identity_keys": [
+        "entrez"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "signature",
+      "artifact_type": "gene_signature",
+      "data_layer": "gene_signature",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "gene",
+      "required_fields": [
+        "version",
+        "direction",
+        "entrez",
+        "rank",
+        "z_meta"
+      ],
+      "identity_keys": [
+        "version",
+        "direction",
+        "entrez"
+      ]
+    },
+    {
+      "name": "meta",
+      "artifact_type": "meta_statistics",
+      "data_layer": "statistical_results",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "gene",
+      "required_fields": [
+        "entrez",
+        "z_meta",
+        "candidate"
+      ],
+      "identity_keys": [
+        "entrez"
+      ]
+    },
+    {
+      "name": "b2_status",
+      "artifact_type": "module_status",
+      "data_layer": "metadata",
+      "formats": [
+        "json"
+      ],
+      "unit": "run",
+      "required_fields": [
+        "result",
+        "reason"
+      ],
+      "identity_keys": []
+    },
+    {
+      "name": "software_versions",
+      "artifact_type": "software_versions",
+      "data_layer": "metadata",
+      "formats": [
+        "yaml"
+      ],
+      "unit": "software",
+      "required_fields": [
+        "R",
+        "Nextflow",
+        "limma",
+        "edgeR"
+      ],
+      "identity_keys": [
+        "process",
+        "software"
+      ]
+    }
+  ]
+}

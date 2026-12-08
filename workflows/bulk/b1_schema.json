@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/workflows/bulk/b1_schema.json",
+  "title": "B1 读入与统一 参数",
+  "type": "object",
+  "$defs": {
+    "params": {
+      "title": "参数",
+      "type": "object",
+      "required": [
+        "expr_datasets",
+        "run_id",
+        "samples"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^run-[0-9]{3}[a-z0-9-]*$",
+          "description": "运行编号，决定输出目录 results/<run_id>；不得复用"
+        },
+        "expr_datasets": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "数据集表（接口 1.1；G6 补记把端口名定为 expr_datasets）"
+        },
+        "samples": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "samples 表（接口 1.2）"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/params"
+    }
+  ]
+}

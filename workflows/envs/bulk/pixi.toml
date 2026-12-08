@@ -1,0 +1,23 @@
+
+[workspace]
+name = "bulk"
+version = "0.1.0"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.12.*"
+numpy = "*"                       # 合成数据生成器（负二项计数、对数正态芯片值）
+jsonschema = "*"
+pyyaml = "*"
+r-base = "4.5.*"
+bioconductor-limma = "3.66.*"     # 配对模型、voom、zscoreT
+bioconductor-edger = "4.8.*"      # TMM、filterByExpr、log2-CPM
+"bioconductor-org.hs.eg.db" = "3.22.*"
+bioconductor-singscore = "*"
+r-msigdbr = "26.1.*"              # 离线读 MSigDB 2026.1 快照
+r-metafor = "*"                   # 随机效应合并（REML）
+r-boot = "*"                      # 自助法
+r-optparse = "*"
+r-jsonlite = "*"
+"r-data.table" = "*"

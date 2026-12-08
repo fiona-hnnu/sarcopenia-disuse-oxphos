@@ -1,0 +1,15 @@
+{
+  "run_id": "run-403-b2-s03-old",
+  "b1_root": "results/run-401-b1-read/b1",
+  "contrasts": "inputs/v005.B2_S03_OLD.contrasts.tsv",
+  "exclusion": "inputs/genesets/exclusion.tsv",
+  "signature_id": "disuse_old",
+  "design": "paired",
+  "n_genes": 100,
+  "present_num": 7,
+  "present_den": 10,
+  "agree_num": 2,
+  "agree_den": 3,
+  "single_q": 0.05,
+  "main_signature": false
+}

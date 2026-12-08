@@ -1,0 +1,12 @@
+{
+  "run_id": "run-430-b4-calib",
+  "b1_root": "results/run-401-b1-read/b1",
+  "signature": "results/run-402-b2-main/b2/signature.tsv",
+  "exclusion": "inputs/genesets/exclusion.tsv",
+  "measures": "inputs/v003.B4_CALIB.measures.tsv",
+  "calib_groups": "inputs/v003.B4_CALIB.calib_groups.tsv",
+  "signature_version": "excl",
+  "coverage_min": 0.8,
+  "n_boot": 2000,
+  "seed_boot": 20261127
+}

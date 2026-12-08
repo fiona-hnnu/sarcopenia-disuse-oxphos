@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/workflows/bulk/b2_schema.json",
+  "title": "B2 签名 参数",
+  "type": "object",
+  "$defs": {
+    "params": {
+      "title": "参数",
+      "type": "object",
+      "required": [
+        "agree_den",
+        "agree_num",
+        "b1_root",
+        "contrasts",
+        "design",
+        "exclusion",
+        "main_signature",
+        "n_genes",
+        "present_den",
+        "present_num",
+        "run_id",
+        "signature_id",
+        "single_q"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^run-[0-9]{3}[a-z0-9-]*$",
+          "description": "运行编号，决定输出目录 results/<run_id>；不得复用"
+        },
+        "b1_root": {
+          "type": "string",
+          "format": "directory-path",
+          "exists": true,
+          "description": "B1 的 b1 目录（b1_bundle 产物的目录根，内含 <dataset_id>/）"
+        },
+        "contrasts": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "contrasts 表（接口 2.1）"
+        },
+        "exclusion": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "线粒体剔除名单（一列 entrez）"
+        },
+        "signature_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$",
+          "description": "签名编号"
+        },
+        "design": {
+          "type": "string",
+          "enum": [
+            "paired",
+            "two_group"
+          ]
+        },
+        "n_genes": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 1000,
+          "description": "接口默认 100"
+        },
+        "present_num": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "接口默认 7"
+        },
+        "present_den": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "接口默认 10"
+        },
+        "agree_num": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "接口默认 2"
+        },
+        "agree_den": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "接口默认 3"
+        },
+        "single_q": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1,
+          "description": "接口默认 0.05"
+        },
+        "main_signature": {
+          "type": "boolean",
+          "description": "主签名节点为 true：输入解析程序要求每行 pairing 有出处、肌肉为股外侧肌或股四头肌（接口 2.1）；接口默认 false"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/params"
+    }
+  ]
+}

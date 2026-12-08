@@ -1,0 +1,109 @@
+{
+  "workflow": "bulk-b1",
+  "version": "0.4.0",
+  "entrypoint": "workflows/bulk/b1.nf",
+  "inputs": [
+    {
+      "name": "expr_datasets",
+      "artifact_type": "bulk_datasets_table",
+      "data_layer": "metadata",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "dataset_id",
+        "platform_kind",
+        "expr_path",
+        "expr_format",
+        "value_transform",
+        "feature_id_type"
+      ],
+      "identity_keys": [
+        "dataset_id"
+      ]
+    },
+    {
+      "name": "samples",
+      "artifact_type": "bulk_samples_table",
+      "data_layer": "metadata",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "dataset_id",
+        "sample_id",
+        "matrix_column",
+        "include"
+      ],
+      "identity_keys": [
+        "sample_id"
+      ]
+    },
+    {
+      "name": "expr_files",
+      "artifact_type": "bulk_expression_source",
+      "data_layer": [
+        "bulk_rnaseq_counts",
+        "bulk_rnaseq_normalized",
+        "expression_array"
+      ],
+      "formats": [
+        "tsv",
+        "csv",
+        "txt",
+        "geo_series_matrix"
+      ],
+      "unit": "dataset",
+      "required_fields": [],
+      "identity_keys": []
+    }
+  ],
+  "outputs": [
+    {
+      "name": "b1_bundle",
+      "artifact_type": "bulk_unified_expression",
+      "data_layer": "bulk_unified_expression",
+      "formats": [
+        "directory"
+      ],
+      "unit": "dataset",
+      "required_fields": [],
+      "identity_keys": []
+    },
+    {
+      "name": "b1_status",
+      "artifact_type": "module_status",
+      "data_layer": "metadata",
+      "formats": [
+        "json"
+      ],
+      "unit": "run",
+      "required_fields": [
+        "result",
+        "reason"
+      ],
+      "identity_keys": []
+    },
+    {
+      "name": "software_versions",
+      "artifact_type": "software_versions",
+      "data_layer": "metadata",
+      "formats": [
+        "yaml"
+      ],
+      "unit": "software",
+      "required_fields": [
+        "R",
+        "Nextflow",
+        "AnnotationDbi",
+        "org.Hs.eg.db"
+      ],
+      "identity_keys": [
+        "process",
+        "software"
+      ]
+    }
+  ]
+}

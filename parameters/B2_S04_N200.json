@@ -1,0 +1,15 @@
+{
+  "run_id": "run-405-b2-s04-n200",
+  "b1_root": "results/run-401-b1-read/b1",
+  "contrasts": "inputs/v005.B2_S04_N200.contrasts.tsv",
+  "exclusion": "inputs/genesets/exclusion.tsv",
+  "signature_id": "disuse_n200",
+  "design": "paired",
+  "n_genes": 200,
+  "present_num": 7,
+  "present_den": 10,
+  "agree_num": 2,
+  "agree_den": 3,
+  "single_q": 0.05,
+  "main_signature": false
+}

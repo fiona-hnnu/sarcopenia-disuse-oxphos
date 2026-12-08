@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/workflows/bulk/b4_schema.json",
+  "title": "B4 标定 参数",
+  "type": "object",
+  "$defs": {
+    "params": {
+      "title": "参数",
+      "type": "object",
+      "required": [
+        "b1_root",
+        "calib_groups",
+        "coverage_min",
+        "exclusion",
+        "measures",
+        "n_boot",
+        "run_id",
+        "seed_boot",
+        "signature",
+        "signature_version"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^run-[0-9]{3}[a-z0-9-]*$",
+          "description": "运行编号，决定输出目录 results/<run_id>；不得复用"
+        },
+        "b1_root": {
+          "type": "string",
+          "format": "directory-path",
+          "exists": true,
+          "description": "B1 的 b1 目录（b1_bundle 产物的目录根，内含 <dataset_id>/）"
+        },
+        "signature": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "B2 的 signature.tsv"
+        },
+        "exclusion": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "线粒体剔除名单"
+        },
+        "measures": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "measures 表（接口第 4 节）"
+        },
+        "calib_groups": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "calib_groups 表"
+        },
+        "signature_version": {
+          "type": "string",
+          "enum": [
+            "full",
+            "excl"
+          ]
+        },
+        "coverage_min": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "接口默认 0.8"
+        },
+        "n_boot": {
+          "type": "integer",
+          "minimum": 100,
+          "description": "接口默认 2000"
+        },
+        "seed_boot": {
+          "type": "integer",
+          "minimum": -2147483647,
+          "maximum": 2147483647
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/params"
+    }
+  ]
+}

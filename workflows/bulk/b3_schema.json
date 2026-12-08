@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/workflows/bulk/b3_schema.json",
+  "title": "B3 解释比例 参数",
+  "type": "object",
+  "$defs": {
+    "params": {
+      "title": "参数",
+      "type": "object",
+      "required": [
+        "b1_root",
+        "cohorts",
+        "coverage_min",
+        "exclusion",
+        "fiber_covariate",
+        "gene_sets",
+        "max_void_frac",
+        "min_group_n",
+        "n_boot",
+        "n_null",
+        "outcome_set",
+        "run_id",
+        "seed_boot",
+        "signature",
+        "signature_main",
+        "signature_version"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^run-[0-9]{3}[a-z0-9-]*$",
+          "description": "运行编号，决定输出目录 results/<run_id>；不得复用"
+        },
+        "b1_root": {
+          "type": "string",
+          "format": "directory-path",
+          "exists": true,
+          "description": "B1 的 b1 目录（b1_bundle 产物的目录根，内含 <cohort_id>/）"
+        },
+        "signature": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "B2 的 signature.tsv"
+        },
+        "gene_sets": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "gene_sets 表（结局集与 FIBER_SLOW、FIBER_FAST）"
+        },
+        "cohorts": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "cohorts 表（接口 3.1）"
+        },
+        "exclusion": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "线粒体剔除名单（与 B2 同一份）"
+        },
+        "signature_version": {
+          "type": "string",
+          "enum": [
+            "full",
+            "excl"
+          ]
+        },
+        "signature_main": {
+          "type": "boolean",
+          "description": "所用签名来源 B2 节点的 main_signature，原样写进 pooled.tsv（接口 3.9 第 24 条）"
+        },
+        "outcome_set": {
+          "type": "string",
+          "minLength": 1,
+          "description": "接口默认 HALLMARK_OXIDATIVE_PHOSPHORYLATION"
+        },
+        "fiber_covariate": {
+          "type": "boolean"
+        },
+        "coverage_min": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "接口默认 0.8"
+        },
+        "min_group_n": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "接口默认 5"
+        },
+        "n_boot": {
+          "type": "integer",
+          "minimum": 100,
+          "description": "接口默认 2000"
+        },
+        "seed_boot": {
+          "type": "integer",
+          "minimum": -2147483647,
+          "maximum": 2147483647
+        },
+        "max_void_frac": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1,
+          "description": "接口默认 0.05"
+        },
+        "n_null": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000,
+          "description": "0 为不做零分布"
+        },
+        "seed_null": {
+          "type": "integer",
+          "minimum": -2147483647,
+          "maximum": 2147483647,
+          "description": "n_null > 0 且不读入 random_sets 时必须给出（b3_explain.R 核对）"
+        },
+        "resample_index": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "可选：外部重抽索引（对数用）"
+        },
+        "random_sets": {
+          "type": "string",
+          "format": "file-path",
+          "exists": true,
+          "description": "可选：外部随机集（对数用）"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/params"
+    }
+  ]
+}

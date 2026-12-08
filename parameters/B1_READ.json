@@ -1,0 +1,5 @@
+{
+  "run_id": "run-401-b1-read",
+  "expr_datasets": "inputs/v001.B1_READ.expr_datasets.tsv",
+  "samples": "inputs/v001.B1_READ.samples.tsv"
+}

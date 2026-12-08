@@ -1,0 +1,18 @@
+{
+  "run_id": "run-424-b3-s10-allnon",
+  "b1_root": "results/run-401-b1-read/b1",
+  "signature": "results/run-402-b2-main/b2/signature.tsv",
+  "gene_sets": "inputs/genesets/gene_sets.tsv",
+  "cohorts": "inputs/v006.B3_S10_ALLNON.cohorts.tsv",
+  "exclusion": "inputs/genesets/exclusion.tsv",
+  "signature_version": "excl",
+  "signature_main": true,
+  "outcome_set": "HALLMARK_OXIDATIVE_PHOSPHORYLATION",
+  "fiber_covariate": false,
+  "coverage_min": 0.8,
+  "min_group_n": 5,
+  "n_boot": 2000,
+  "seed_boot": 20261125,
+  "max_void_frac": 0.05,
+  "n_null": 0
+}

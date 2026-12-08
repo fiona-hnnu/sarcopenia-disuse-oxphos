@@ -1,0 +1,143 @@
+{
+  "workflow": "bulk-b4",
+  "version": "0.4.0",
+  "entrypoint": "workflows/bulk/b4.nf",
+  "inputs": [
+    {
+      "name": "b1_bundle",
+      "artifact_type": "bulk_unified_expression",
+      "data_layer": "bulk_unified_expression",
+      "formats": [
+        "directory"
+      ],
+      "unit": "dataset",
+      "required_fields": [],
+      "identity_keys": []
+    },
+    {
+      "name": "signature",
+      "artifact_type": "gene_signature",
+      "data_layer": "gene_signature",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "gene",
+      "required_fields": [
+        "version",
+        "direction",
+        "entrez",
+        "rank",
+        "z_meta"
+      ],
+      "identity_keys": [
+        "version",
+        "direction",
+        "entrez"
+      ]
+    },
+    {
+      "name": "exclusion",
+      "artifact_type": "gene_list",
+      "data_layer": "metadata",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "entrez"
+      ],
+      "identity_keys": [
+        "entrez"
+      ]
+    },
+    {
+      "name": "measures",
+      "artifact_type": "bulk_measures_table",
+      "data_layer": "metadata",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "dataset_id",
+        "measure",
+        "flip",
+        "primary"
+      ],
+      "identity_keys": [
+        "dataset_id",
+        "measure"
+      ]
+    },
+    {
+      "name": "calib_groups",
+      "artifact_type": "bulk_calib_groups_table",
+      "data_layer": "metadata",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "dataset_id",
+        "group"
+      ],
+      "identity_keys": [
+        "dataset_id",
+        "group"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "calibration",
+      "artifact_type": "calibration_table",
+      "data_layer": "statistical_results",
+      "formats": [
+        "tsv"
+      ],
+      "unit": "row",
+      "required_fields": [
+        "dataset_id",
+        "measure",
+        "rho"
+      ],
+      "identity_keys": [
+        "dataset_id",
+        "measure"
+      ]
+    },
+    {
+      "name": "b4_status",
+      "artifact_type": "module_status",
+      "data_layer": "metadata",
+      "formats": [
+        "json"
+      ],
+      "unit": "run",
+      "required_fields": [
+        "result",
+        "reason"
+      ],
+      "identity_keys": []
+    },
+    {
+      "name": "software_versions",
+      "artifact_type": "software_versions",
+      "data_layer": "metadata",
+      "formats": [
+        "yaml"
+      ],
+      "unit": "software",
+      "required_fields": [
+        "R",
+        "Nextflow",
+        "edgeR",
+        "singscore"
+      ],
+      "identity_keys": [
+        "process",
+        "software"
+      ]
+    }
+  ]
+}
